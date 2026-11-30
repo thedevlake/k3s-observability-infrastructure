@@ -26,14 +26,27 @@ jobs:
       - name: Check Terraform formatting
         run: terraform fmt -check -recursive
 
-      - name: Validate bootstrap Terraform
+      - name: Validate Bootstrap
         working-directory: bootstrap/terraform
         run: |
           terraform init -backend=false
           terraform validate
 
-      - name: Validate networking Terraform
+      - name: Validate Networking
         working-directory: infrastructure/networking
         run: |
           terraform init -backend=false
           terraform validate
+
+      - name: Validate Compute
+        working-directory: infrastructure/compute
+        run: |
+          terraform init -backend=false
+          terraform validate
+
+      - name: Validate Platform
+        working-directory: infrastructure/platform
+        run: |
+          terraform init -backend=false
+          terraform validate
+
